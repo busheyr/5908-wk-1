@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Advanced Trauma Resuscitation: Hemorrhagic Shock, Massive Transfusion, and Special Trauma Populations</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 62.5%; height:100%; max-width:100vw; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size:1.8rem; line-height:1.8; color:#111; overflow:hidden; position:relative; }
+.background-dots { position:fixed; top:0; right:0; width:60%; opacity:0.12; pointer-events:none; z-index:0; }
+.rise-shell { height:100%; display:flex; flex-direction:column; position:relative; z-index:1; }
+.rise-shell__header { padding:1.8rem 3rem; background:#fff; border-bottom:1px solid #ececec; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+.rise-shell__title { font-size:2.2rem; font-weight:700; line-height:1.2; }
+.rise-shell__meta { font-size:1.5rem; color:#555; white-space:nowrap; }
+.rise-shell__body { flex:1; overflow-y:auto; padding:5rem 0; }
+.rise-page { width:100%; max-width:112rem; margin:0 auto; padding:0 3.2rem; }
+:root { --space-xs:1.4rem; --space-sm:2.2rem; --space-md:3.4rem; --space-lg:5rem; --space-xl:7rem; --blue:#007CFF; --green:#0b6b3a; --red:#a32626; --ink:#111; --muted:#60656f; --soft:#f5f8fb; --line:#dde4ee; }
+.rise-block { margin-block:var(--space-xl); padding:var(--space-lg); background:#fff; border-radius:.8rem; }
+.rise-block.alt { background:#f7f9fb; box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
+.rise-block.tint { background:#f4f9ff; box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
+.rise-block h1 { font-size:4rem; line-height:1.12; margin:0 0 var(--space-sm); }
+.rise-block h2 { font-size:2.8rem; margin:0 0 var(--space-sm); line-height:1.25; }
+.rise-block h3 { font-size:2rem; margin:0 0 1rem; line-height:1.35; }
+.rise-block h4 { font-size:1.8rem; margin:0 0 .6rem; line-height:1.35; }
+.rise-block p { margin:0 0 var(--space-sm); }
+.rise-block ul, .rise-block ol { margin:0 0 var(--space-sm); padding-left:2.4rem; }
+.rise-block li { margin:.6rem 0; }
+.cover-screen { position:fixed; inset:0; background:#fff; z-index:5000; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:2rem; transition:opacity .35s ease, visibility .35s ease; }
+.cover-screen.hidden { opacity:0; visibility:hidden; }
+.cover-title { font-size:3.6rem; line-height:1.15; font-weight:750; margin-bottom:3rem; max-width:86rem; }
+.cover-btn { padding:1.2rem 2.4rem; font-size:1.8rem; border-radius:.6rem; border:0; background:var(--blue); color:#fff; cursor:pointer; font-weight:700; transition:background .2s ease; }
+.cover-btn:hover { background:#0066d1; }
+.hero { border-top:.8rem solid var(--blue); background:linear-gradient(180deg,#fff,#f7fbff); }
+.callout { border-left:.6rem solid var(--blue); padding:1.8rem 2.2rem; background:#f4f9ff; border-radius:.4rem; margin:var(--space-sm) 0; font-weight:650; }
+.pearl { border-left:.6rem solid var(--green); padding:1.8rem 2.2rem; background:#f2fbf6; border-radius:.4rem; margin:var(--space-md) 0; }
+.pearl strong { color:#064c2a; }
+.split { display:grid; grid-template-columns:minmax(0,1fr) minmax(28rem,.8fr); gap:3rem; align-items:start; }
+.panel { border:1px solid var(--line); border-radius:.8rem; padding:2.2rem; background:#fff; }
+.panel.green { border-left:.5rem solid var(--green); }
+.grid-2, .grid-3, .grid-4 { display:grid; gap:1.8rem; margin-top:2rem; }
+.grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.grid-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.mini-card { border:1px solid var(--line); border-radius:.8rem; padding:2rem; background:#fff; min-height:100%; }
+.mini-card h3, .mini-card h4 { color:#0d3155; }
+.reveal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(23rem,1fr)); gap:1.6rem; margin-top:2rem; }
+.reveal-card { border:1px solid var(--line); border-radius:.8rem; background:#fff; overflow:hidden; }
+.reveal-btn { width:100%; border:0; background:#eef6ff; color:#10243a; padding:1.6rem; font-size:1.8rem; font-weight:700; text-align:left; cursor:pointer; }
+.reveal-content { display:none; padding:1.8rem; }
+.reveal-card.open .reveal-content { display:block; }
+.accordion { border:1px solid #d9e1ea; border-radius:.8rem; overflow:hidden; background:#fff; }
+.accordion-item + .accordion-item { border-top:1px solid #d9e1ea; }
+.accordion-header { background:#f7f9fb; padding:1.6rem 1.8rem; cursor:pointer; font-size:1.8rem; font-weight:700; }
+.accordion-content { display:none; padding:1.8rem; background:#fff; }
+.accordion-item.open .accordion-content { display:block; }
+.rise-tabs { display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.6rem; }
+.tab-btn { padding:.9rem 1.5rem; border-radius:.7rem; border:1px solid #cbd7e5; background:#fff; cursor:pointer; font-size:1.6rem; font-weight:650; }
+.tab-btn.active { background:#eaf4ff; border-color:#7dbaff; color:#07315b; }
+.tab-content { display:none; margin-top:1.8rem; }
+.tab-content.active { display:block; }
+.card-sequence { position:relative; margin:3rem auto; width:100%; max-width:88rem; }
+.card-sequence::before { content:""; position:absolute; left:2rem; top:0; width:2px; height:100%; background:#d9e1ea; z-index:0; }
+.sequence-card { position:relative; background:#fff; border-radius:.8rem; padding:2.2rem 2.6rem; margin:2.4rem 0 2.4rem 4rem; box-shadow:0 4px 18px rgba(0,0,0,.07); border-left:.4rem solid var(--green); z-index:2; }
+.sequence-date { color:var(--green); font-weight:800; font-size:1.6rem; margin-bottom:.6rem; }
+.choice-block { display:grid; grid-template-columns:30rem 1fr; gap:2rem; align-items:start; }
+.choice-menu { display:grid; gap:1rem; }
+.choice-btn { border:1px solid #cbd7e5; background:#fff; text-align:left; padding:1.4rem 1.6rem; border-radius:.7rem; font-size:1.65rem; font-weight:700; cursor:pointer; }
+.choice-btn.active { border-color:var(--blue); background:#eaf4ff; }
+.choice-panel { display:none; }
+.choice-panel.active { display:block; }
+.comparison { display:grid; grid-template-columns:1fr 1fr; gap:1.8rem; margin-top:2rem; }
+.comparison .panel:first-child { border-top:.5rem solid #7a8a9a; }
+.comparison .panel:last-child { border-top:.5rem solid var(--green); }
+.section-divider { text-align:center; background:#fff; border-top:.6rem solid var(--green); box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
+.section-divider h2 { margin-bottom:0; }
+.table-wrap { overflow-x:auto; margin:2rem 0; border:1px solid var(--line); border-radius:.8rem; background:#fff; }
+table { width:100%; border-collapse:collapse; min-width:72rem; }
+th, td { padding:1.2rem 1.4rem; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; }
+th { background:#eef6ff; color:#10243a; font-weight:800; }
+tr:last-child td { border-bottom:0; }
+.assessment .options { display:grid; gap:1rem; margin:2rem 0; padding-left:0; }
+.option { display:flex; gap:1rem; align-items:flex-start; border:1px solid var(--line); border-radius:.7rem; background:#fff; padding:1.3rem 1.5rem; cursor:pointer; }
+.option:hover { border-color:#7dbaff; }
+.option input { margin-top:.55rem; accent-color:var(--blue); }
+.primary { padding:1.15rem 2rem; border:0; border-radius:.6rem; background:var(--blue); color:#fff; cursor:pointer; font-size:1.7rem; font-weight:700; }
+.primary:hover { background:#0066d1; }
+.feedback { display:none; margin-top:1.6rem; padding:1.4rem 1.6rem; border-radius:.6rem; font-weight:650; }
+.feedback.show { display:block; }
+.feedback.correct { background:#e7f6ed; color:#07562d; border-left:.5rem solid var(--green); }
+.feedback.incorrect { background:#fff0f0; color:#7c1e1e; border-left:.5rem solid var(--red); }
+.matching-row { display:grid; grid-template-columns:minmax(24rem,1fr) minmax(22rem,.65fr); gap:1.5rem; align-items:center; margin:1rem 0; }
+.matching-row select { width:100%; padding:1rem; border:1px solid #aebdcd; border-radius:.5rem; background:#fff; font:inherit; }
+.order-list { min-height:10rem; border:2px dashed #b9c8d8; border-radius:.8rem; padding:1.4rem; background:#fff; }
+.drag-item { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:.8rem 0; padding:1rem 1.2rem; border:1px solid #aebdcd; border-radius:.6rem; background:#f8fbff; cursor:grab; }
+.move-controls { display:flex; gap:.5rem; }
+.move-controls button { border:1px solid #aebdcd; background:#fff; border-radius:.4rem; cursor:pointer; }
+button:focus-visible,input:focus-visible,select:focus-visible { outline:.3rem solid #7dbaff; outline-offset:.2rem; }
+@media (max-width:850px) {
+  .rise-shell__header { align-items:flex-start; flex-direction:column; }
+  .split, .grid-2, .grid-3, .grid-4, .choice-block, .comparison, .matching-row { grid-template-columns:1fr; }
+  .rise-block { padding:3rem 2rem; margin-block:4rem; }
+  .rise-page { padding:0 1.8rem; }
+}
+</style>
+</head>
+<body>
+<svg class="background-dots" viewBox="0 0 800 600" aria-hidden="true">
+  <defs><pattern id="dots1" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="3" fill="#007CFF"/></pattern></defs>
+  <rect width="800" height="600" fill="url(#dots1)" />
+</svg>
+
+<div class="cover-screen" id="cover">
+  <div class="cover-title">Advanced Trauma Resuscitation: Hemorrhagic Shock, Massive Transfusion, and Special Trauma Populations</div>
+  <button class="cover-btn" id="coverBegin">Begin</button>
+</div>
+
+<div class="rise-shell">
+<header class="rise-shell__header">
+  <div class="rise-shell__title">DMS 5908 – Emergency Medicine II</div>
+  <div class="rise-shell__meta">Week 1 Faculty Lecture</div>
+</header>
+<main class="rise-shell__body">
+<div class="rise-page">
+
+<section class="rise-block hero">
+  <h1>Advanced Trauma Resuscitation: Hemorrhagic Shock, Massive Transfusion, and Special Trauma Populations</h1>
+  <p>DMS 5908 – Emergency Medicine II</p>
+  <p>Week 1 Faculty Lecture</p>
+</section>
+
+<section class="rise-block section-divider">
+  <h2>Module 1: Foundations of Modern Trauma Resuscitation &amp; Team Dynamics</h2>
+</section>
+
+<section class="rise-block">
+  <h2>Modern Trauma Resuscitation Paradigm</h2>
+  <p>Historically, trauma resuscitation followed a strict, linear progression of airway, breathing, and circulation (ABC). Modern trauma resuscitation has shifted toward a parallel, simultaneous approach driven by multidisciplinary teams. The core philosophy centers on treating the most immediate life threat first, frequently modifying the paradigm to C-ABC (Circulation-Airway-Breathing) when catastrophic, exsanguinating hemorrhage is identified. Resuscitation is no longer viewed as a bridge to definitive surgery; rather, resuscitation and operative/interventional control are executed concurrently.</p>
+</section>
+
+<section class="rise-block alt">
+  <h2>Trauma Team Activation (TTA)</h2>
+  <p>Effective trauma resuscitation depends on the rapid, coordinated activation of a tiered response system. Tiered systems (e.g., Level 1 vs. Level 2 activations) optimize resource utilization, ensuring that high-acuity patients immediately receive the attention of an integrated multidisciplinary team.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Activation Tier</th><th>Clinical Criteria Examples</th><th>Core Team Responses</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Highest Level (Level 1 / Full)</td>
+          <td><ul><li>Hemodynamic instability (SBP &lt; 90 mmHg)</li><li>Respiratory compromise / emergent airway need</li><li>GCS &lt; 9 due to trauma</li><li>Penetrating injury to torso/neck/proximal extremity</li><li>Amputation proximal to wrist/ankle</li></ul></td>
+          <td><ul><li>Trauma Attending Surgeon (bedside)</li><li>Emergency Medicine Attending</li><li>Trauma/ED Nursing Staff</li><li>Respiratory Therapist</li><li>Blood Bank Notification (MTP standby)</li><li>Radiology/CT Tech on standby</li></ul></td>
+        </tr>
+        <tr>
+          <td>Secondary Level (Level 2 / Modified)</td>
+          <td><ul><li>Stable vital signs with high-energy mechanism</li><li>Proximal long-bone fractures</li><li>Fall from height (&gt; 20 feet)</li><li>GCS 9-13 with trauma</li></ul></td>
+          <td><ul><li>Emergency Medicine Team (Lead)</li><li>Trauma Resident/Fellow evaluation</li><li>Standard ED nursing allocation</li></ul></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>High-Performance Team Dynamics</h2>
+  <p>Crisis Resource Management (CRM) principles dictate that technical proficiency alone cannot prevent medical errors during high-stress resuscitations. The team must exhibit:</p>
+  <div class="reveal-grid">
+    <div class="reveal-card"><button class="reveal-btn" type="button">What protects situational awareness?</button><div class="reveal-content"><p><strong>Clear Leadership:</strong> A dedicated Trauma Team Leader (TTL) who remains hands-off to maintain situational awareness, direct tasks, and synthesize data.</p></div></div>
+    <div class="reveal-card"><button class="reveal-btn" type="button">What makes orders reliable?</button><div class="reveal-content"><p><strong>Closed-Loop Communication:</strong> Verbal orders must be explicitly repeated back by the receiver and confirmed by the sender once executed.</p></div></div>
+    <div class="reveal-card"><button class="reveal-btn" type="button">What keeps the room aligned?</button><div class="reveal-content"><p><strong>Mutual Support &amp; Shared Mental Models:</strong> Frequent, brief 'huddles' led by the TTL to update the entire room on clinical status, suspected injuries, and immediate priorities.</p></div></div>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Initial Trauma Assessment: The Primary and Secondary Surveys</h2>
+  <h3>The Primary Survey (The 'ABCDE' Approach)</h3>
+  <p>The primary survey is designed to identify and immediately manage life-threatening injuries within the first minutes of arrival. The process moves quickly through the following stages:</p>
+  <div class="card-sequence">
+    <div class="sequence-card"><div class="sequence-date">1. Airway with Cervical Spine Protection</div><p>Assess patency (verbal responsiveness, presence of stridor, foreign bodies, or facial fractures). Maintain manual in-line stabilization; do not hyper-extend or flex the neck.</p></div>
+    <div class="sequence-card"><div class="sequence-date">2. Breathing and Ventilation</div><p>Inspect chest wall excursion, auscultate breath sounds, and palpate for crepitus or flail segments. Immediately decompress suspected tension pneumothoraces before waiting for X-ray confirmation.</p></div>
+    <div class="sequence-card"><div class="sequence-date">3. Circulation with Hemorrhage Control</div><p>External exsanguinating hemorrhage must be controlled immediately using direct pressure, hemostatic gauze, or commercial tourniquets. Assess central vs. peripheral pulses, capillary refill, skin temperature, and blood pressure.</p></div>
+    <div class="sequence-card"><div class="sequence-date">4. Disability (Neurologic Evaluation)</div><p>Establish baseline neurological status using the Glasgow Coma Scale (GCS) and evaluate pupillary size, symmetry, and reactivity.</p></div>
+    <div class="sequence-card"><div class="sequence-date">5. Exposure and Environmental Control</div><p>Completely undress the patient to ensure no occult injuries are missed. Concurrently prevent hypothermia by deploying warm blankets, increasing room temperature, and utilizing warmed intravenous infusers.</p></div>
+  </div>
+  <div class="pearl"><p><strong>★ CLINICAL PEARL 1: THE SHOCK INDEX (SI)</strong></p><p>When evaluating early circulation, reliance on systolic blood pressure alone can delay the recognition of shock due to compensatory mechanisms. The Shock Index is a highly sensitive tool for detecting occult hypoperfusion:</p><p><strong>Shock Index (SI) = Heart Rate (HR) / Systolic Blood Pressure (SBP)</strong></p><p>A normal SI is 0.5 to 0.7. An SI ≥ 0.9 indicates significant occult hypoperfusion and serves as an early predictor of the need for massive transfusion, operative intervention, and increased mortality.</p></div>
+  <h3>The Secondary Survey</h3>
+  <p>The secondary survey is a comprehensive, head-to-toe evaluation that begins only after the primary survey is completed, resuscitation maneuvers are underway, and the patient's vital signs demonstrate stabilization. This phase includes a detailed history using the AMPLE mnemonic: Allergies, Medications (especially anticoagulants and antiplatelets), Past medical history/Pregnancy, Last meal/insult, and Events surrounding the injury. If the patient destabilizes at any point during the secondary survey, the clinician must immediately halt and re-evaluate the primary survey (ABCDE).</p>
+</section>
+
+<section class="rise-block section-divider">
+  <h2>Module 2: Pathophysiology of Traumatic Shock</h2>
+</section>
+
+<section class="rise-block alt">
+  <h2>Traumatic Shock Physiology</h2>
+  <p>Shock is defined as systemic cellular and tissue hypoxia resulting from an imbalance between oxygen delivery (DO2) and oxygen demand (VO2). In the acute trauma setting, shock is most frequently classified into four distinct etiologies:</p>
+  <div class="grid-4">
+    <div class="mini-card"><h3>Hypovolemic (Hemorrhagic)</h3><p>The primary cause of death in preventable trauma. Driven by acute intravascular volume loss, resulting in a precipitous drop in preload, stroke volume, and cardiac output.</p></div>
+    <div class="mini-card"><h3>Obstructive</h3><p>Mechanical impedance to cardiac filling or outflow. Classic examples include tension pneumothorax (increased intrathoracic pressure shifting the mediastinum and compressing the vena cava) and cardiac tamponade (increased pericardial pressure restricting diastolic filling).</p></div>
+    <div class="mini-card"><h3>Distributive (Neurogenic)</h3><p>Occurs with cervical or high thoracic spinal cord injuries (T6 and above). Disruption of descending sympathetic pathways leads to loss of vasomotor tone (profound vasodilation) and loss of cardiac accelerator nerves, causing a classic presentation of hypotension paired with bradycardia or inappropriate lack of tachycardia.</p></div>
+    <div class="mini-card"><h3>Cardiogenic</h3><p>Direct myocardial injury resulting in intrinsic pump failure. Typically secondary to blunt cardiac injury (myocardial contusion), penetrating cardiac trauma, or acute myocardial infarction triggering the traumatic event.</p></div>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Hemorrhagic Shock Classification</h2>
+  <p>The American College of Surgeons (ACS) Advanced Trauma Life Support (ATLS) classification serves as a standardized baseline to estimate blood loss, though individual physiologic responses vary significantly based on age, fitness, and medications.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Clinical Parameter</th><th>Class I</th><th>Class II</th><th>Class III</th><th>Class IV</th></tr></thead>
+      <tbody>
+        <tr><td>Approximate Blood Loss</td><td>&lt; 15% (&lt; 750 mL)</td><td>15% - 30% (750 - 1500 mL)</td><td>30% - 40% (1500 - 2000 mL)</td><td>&gt; 40% (&gt; 2000 mL)</td></tr>
+        <tr><td>Heart Rate (bpm)</td><td>Normal (&lt; 100)</td><td>Elevated (&gt; 100)</td><td>Marked elevation (&gt; 120)</td><td>Severe tachycardia (&gt; 140)</td></tr>
+        <tr><td>Blood Pressure</td><td>Normal</td><td>Normal</td><td>Decreased</td><td>Severe hypotension</td></tr>
+        <tr><td>Pulse Pressure</td><td>Normal</td><td>Decreased</td><td>Decreased</td><td>Decreased</td></tr>
+        <tr><td>Respiratory Rate</td><td>Normal (14-20)</td><td>Mild elevation (20-30)</td><td>Tachypnea (30-40)</td><td>Severe tachypnea (&gt; 35)</td></tr>
+        <tr><td>Mental Status</td><td>Slightly anxious</td><td>Mildly anxious</td><td>Anxious, confused</td><td>Lethargic, obtunded</td></tr>
+        <tr><td>Fluid Resuscitation</td><td>Crystalloid</td><td>Crystalloid</td><td>Blood products</td><td>Massive Transfusion</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>The Lethal Diamond of Death</h2>
+  <p>Historically referred to as the 'Lethal Triad' (Hypothermia, Acidosis, and Coagulopathy), modern trauma medicine has expanded this concept to include Hypocalcemia, establishing The Lethal Diamond of Death. This self-reinforcing, vicious physiological cycle accelerates cellular death and exsanguination if left uninterrupted.</p>
+  <div class="accordion">
+    <div class="accordion-item"><div class="accordion-header">1. Hypothermia</div><div class="accordion-content"><p>Defined as a core body temperature &lt; 35°C. Caused by exposure, unheated IV fluids, and impaired thermoregulation from shock. Hypothermia directly inhibits the enzymatic cascade of coagulation. At temperatures &lt; 35°C, clotting factor activity drops precipitously; at &lt; 33°C, platelet aggregation and thromboxane A2 production fail entirely.</p></div></div>
+    <div class="accordion-item"><div class="accordion-header">2. Acidosis</div><div class="accordion-content"><p>Sustained tissue hypoperfusion causes cellular shifts from aerobic to anaerobic metabolism, producing lactic acid. A metabolic acidosis (pH &lt; 7.2) degrades coagulation factor complexes. For example, the interaction between factors Xa and Va to form the prothrombinase complex is highly pH-dependent; a decline in pH from 7.4 to 7.0 reduces clotting activity by up to 70%.</p></div></div>
+    <div class="accordion-item"><div class="accordion-header">3. Coagulopathy</div><div class="accordion-content"><p>Trauma-Induced Coagulopathy (TIC) is a multifactorial process driven by endogenous activation of protein C, endothelial glycocalyx degradation, consumption of native platelets/fibrinogen, and hyperfibrinolysis. This process is severely exacerbated by iatrogenic hemodilution when large volumes of crystalloids are administered.</p></div></div>
+    <div class="accordion-item"><div class="accordion-header">4. Hypocalcemia</div><div class="accordion-content"><p>Ionized calcium is a fundamental cofactor (Factor IV) throughout the entire coagulation cascade. Hypocalcemia (&lt; 1.1 mmol/L) inhibits platelet activation and the assembly of tenase and prothrombinase complexes. In trauma, hypocalcemia is primarily driven by endogenous shock states and rapidly compounded by the citrate preservatives used in stored blood products, which chelate circulating calcium ions.</p></div></div>
+  </div>
+</section>
+
+<section class="rise-block section-divider">
+  <h2>Module 3: Damage Control Resuscitation &amp; Massive Transfusion</h2>
+</section>
+
+<section class="rise-block">
+  <h2>Damage Control Resuscitation (DCR) Principles</h2>
+  <p>Damage Control Resuscitation is a proactive strategy designed to combat the Lethal Diamond of Death. It shifts the goal from normalizing vital signs to sustaining vital organ perfusion while preventing clot disruption and exacerbation of coagulopathy. The Three Pillars of DCR are: (1) Permissive Hypotension (limiting fluid volume to avoid 'popping the clot'), (2) Avoidance/minimization of crystalloid fluids, and (3) Early administration of balanced blood products (hemostatic resuscitation).</p>
+</section>
+
+<section class="rise-block alt">
+  <h2>Massive Transfusion Protocols (MTP)</h2>
+  <div class="split">
+    <div>
+      <p>A Massive Transfusion Protocol is a coordinated, high-priority blood bank delivery system activated when severe, life-threatening hemorrhage is anticipated. Massive transfusion is classically defined as the transfusion of ≥ 10 units of Packed Red Blood Cells (PRBCs) within a 24-hour window or, contemporarily, the transfusion of &gt; 4 units of PRBCs within 1 hour, or a requirement for &gt; 3 units within any single hour.</p>
+      <p>To ensure early activation, clinical scoring tools like the Assessment of Blood Consumption (ABC) Score are utilized at the bedside. A score of ≥ 2 prompts immediate MTP activation. The ABC Score variables (1 point each) are: Penetrating mechanism of injury, ED SBP ≤ 90 mmHg, ED HR ≥ 120 bpm, and a Positive Focused Assessment with Sonography for Trauma (FAST) examination.</p>
+    </div>
+    <div class="panel green">
+      <h3>ABC Score variables (1 point each)</h3>
+      <ul><li>Penetrating mechanism of injury</li><li>ED SBP ≤ 90 mmHg</li><li>ED HR ≥ 120 bpm</li><li>Positive Focused Assessment with Sonography for Trauma (FAST) examination</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Whole Blood vs. Component Therapy</h2>
+  <div class="comparison">
+    <div class="panel">
+      <h3>Component Therapy (1:1:1 Ratio)</h3>
+      <p>When utilizing blood components, historical paradigms favored heavy PRBC usage, leading to severe dilution of clotting factors. Modern DCR mandates a balanced ratio of 1:1:1 (1 unit of PRBCs : 1 unit of Fresh Frozen Plasma [FFP] : 1 unit of Platelets). This closely replicates the composition of lost whole blood, limiting hemodilution and mitigating Trauma-Induced Coagulopathy.</p>
+    </div>
+    <div class="panel">
+      <h3>Low-Titer O-Positive Whole Blood (LTOWB)</h3>
+      <p>The cutting edge of trauma resuscitation is the deployment of Low-Titer O-Positive Whole Blood (LTOWB) as the primary resuscitation fluid. Component therapy contains significant amounts of added citrate, anticoagulant, and preservative solutions, meaning a reconstituted 1:1:1 pool has a lower hematocrit (~29%) and lower clotting factor concentration (~65%) than a unit of unmodified whole blood. LTOWB contains low titers of anti-A and anti-B antibodies (≤ 1:256), minimizing the risk of acute hemolytic transfusion reactions when administered to non-O recipients. It provides immediate oxygen-carrying capacity, functional platelets, and concentrated coagulation factors in a single container.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Tranexamic Acid (TXA)</h2>
+  <p>Tranexamic acid is a synthetic lysine analogue that acts as a potent antifibrinolytic by competitively blocking the lysine-binding sites on plasminogen molecules, thereby preventing its activation to plasmin and halting clot degradation. The landmark CRASH-2 Trial demonstrated that early administration of TXA to trauma patients with, or at risk for, significant hemorrhage significantly reduced all-cause mortality without increasing thromboembolic events. Subgroup analyses proved that TXA is highly time-dependent. Administration within 1 hour of injury yields the greatest survival benefit. Administration after 3 hours increases the risk of mortality due to a shifting pro-coagulant/fibrinolytic state later in the trauma course.</p>
+  <div class="callout">Dosing Protocol: Loading Dose of 1 g of TXA infused intravenously over 10 minutes, followed by a Maintenance Dose of 1 g infused over the subsequent 8 hours. Alternatively, some modern local protocols utilize a single 2 g IV bolus immediately to simplify delivery in the pre-hospital or early ED setting.</div>
+  <h2>Calcium Replacement During Massive Transfusion</h2>
+  <p>Because stored blood products are preserved with citrate, high-volume transfusions rapidly deplete ionized calcium, precipitating myocardial depression and worsening coagulopathy. The target is to maintain ionized calcium levels &gt; 1.1 mmol/L. Administer 1 g of Calcium Chloride (CaCl2) or 3 g of Calcium Gluconate empirically after the administration of every 2 to 4 units of PRBCs/Whole Blood. Calcium Chloride contains three times more elemental calcium than Calcium Gluconate and does not require hepatic metabolism, making it the preferred choice in profound shock states.</p>
+  <div class="pearl"><p><strong>★ CLINICAL PEARL 2: THE CITRATE-CALCIUM TRAP</strong></p><p>Stored blood components and whole blood are heavily preserved with citrate, which acts as an anticoagulant by chelating circulating calcium ions. Rapid or high-volume transfusions immediately precipitate severe hypocalcemia (iCa2+ &lt; 1.1 mmol/L), causing profound myocardial depression, dangerous arrhythmias, and worsening coagulopathy. Clinicians must track ionized calcium levels continuously and empirically administer 1 g of Calcium Chloride (CaCl2) or 3 g of Calcium Gluconate after every 2 to 4 units of PRBCs/Whole Blood to break this cycle. (Note: CaCl2 contains three times more elemental calcium and does not require hepatic metabolism, making it preferred in shock).</p></div>
+  <h2>Permissive Hypotension</h2>
+  <p>Permissive hypotension is the deliberate maintenance of subnormal systemic perfusion pressure during acute resuscitation for non-compressible torso hemorrhage. The physiological target is to maintain a mean arterial pressure (MAP) of 50-60 mmHg (or a Systolic BP of 80-90 mmHg) until surgical or angiographic hemorrhage control is achieved. This strategy is strictly contraindicated in patients with concurrent Traumatic Brain Injury (TBI) or spinal cord injury. In these populations, maintaining cerebral perfusion pressure (CPP = MAP - ICP) is paramount; therefore, systolic blood pressure must be held at ≥ 100-110 mmHg to prevent secondary ischemic brain injury.</p>
+</section>
+
+<section class="rise-block tint assessment" data-type="single" data-answer="b">
+  <h2>Assessment: Damage Control Resuscitation</h2>
+  <p><strong>Which option matches the stated Three Pillars of DCR?</strong></p>
+  <div class="options">
+    <label class="option"><input type="radio" name="dcr1" value="a"> Normalizing vital signs, liberal crystalloid administration, delayed blood products</label>
+    <label class="option"><input type="radio" name="dcr1" value="b"> Permissive Hypotension, Avoidance/minimization of crystalloid fluids, Early administration of balanced blood products</label>
+    <label class="option"><input type="radio" name="dcr1" value="c"> CT confirmation, central venous access, definitive anatomical reconstruction</label>
+  </div>
+  <button class="primary check" type="button">Check answer</button>
+  <div class="feedback" role="status"></div>
+</section>
+
+<section class="rise-block section-divider">
+  <h2>Module 4: Advanced Diagnostics &amp; Procedural Interventions</h2>
+</section>
+
+<section class="rise-block alt">
+  <h2>Focused Assessment with Sonography for Trauma (FAST &amp; eFAST)</h2>
+  <p>The Extended FAST (eFAST) is an essential, rapid bedside ultrasound modality executed during the primary survey's 'Circulation' and 'Breathing' phases to detect free fluid (blood) or air in the peritoneal, pericardial, and pleural spaces. The 6 standard views are:</p>
+  <div class="rise-tabs">
+    <button class="tab-btn active" type="button" data-group="efast-tabs" data-target="efast-ruq">RUQ</button>
+    <button class="tab-btn" type="button" data-group="efast-tabs" data-target="efast-luq">LUQ</button>
+    <button class="tab-btn" type="button" data-group="efast-tabs" data-target="efast-pericardial">Pericardial</button>
+    <button class="tab-btn" type="button" data-group="efast-tabs" data-target="efast-pelvic">Pelvic</button>
+    <button class="tab-btn" type="button" data-group="efast-tabs" data-target="efast-thoracic">Thoracic</button>
+  </div>
+  <div class="tab-content active" data-group="efast-tabs" id="efast-ruq"><div class="panel"><p><strong>1. Right Upper Quadrant (RUQ / Perihepatic):</strong> Examines Morison’s Pouch (the potential space between the liver and right kidney), the subdiaphragmatic space, and the right pleural space. Free fluid appears anechoic (black).</p></div></div>
+  <div class="tab-content" data-group="efast-tabs" id="efast-luq"><div class="panel"><p><strong>2. Left Upper Quadrant (LUQ / Perisplenic):</strong> Examines the splenorenal recess, the subdiaphragmatic space, and the left pleural space. Blood typically accumulates above or around the spleen rather than directly between the spleen and kidney.</p></div></div>
+  <div class="tab-content" data-group="efast-tabs" id="efast-pericardial"><div class="panel"><p><strong>3. Subxiphoid / Parasternal (Pericardial):</strong> Evaluates for the presence of a pericardial effusion (anechoic fluid band circumscribing the myocardium). Look for right ventricular diastolic collapse indicative of tamponade.</p></div></div>
+  <div class="tab-content" data-group="efast-tabs" id="efast-pelvic"><div class="panel"><p><strong>4. Suprapubic (Pelvic / Retrovesical):</strong> Visualizes the pouch of Douglas in females or the retrovesical space in males. Transverse and sagittal planes are required.</p></div></div>
+  <div class="tab-content" data-group="efast-tabs" id="efast-thoracic"><div class="panel"><p><strong>5 &amp; 6. Right &amp; Left Anterior Thoracic:</strong> Evaluates for lung sliding. The absence of lung sliding (or identification of a 'lung point') indicates a pneumothorax.</p></div></div>
+  <div class="pearl"><p><strong>★ CLINICAL PEARL 3: THE "PAN-SCAN" DEATH TRAP</strong></p><p>Transporting a hemodynamically unstable trauma patient to the CT scanner—often referred to as "the tunnel of death"—is a catastrophic operational error. CT scanners offer zero resuscitative or therapeutic capabilities. If a patient with non-compressible torso or pelvic hemorrhage demonstrates persistent hypotension or fails to respond to initial blood product resuscitation, they must bypass advanced diagnostic imaging and go directly to the Operating Room (OR) for damage control surgery or the Interventional Radiology (IR) suite for emergent embolization.</p></div>
+</section>
+
+<section class="rise-block">
+  <h2>Advanced Trauma Imaging</h2>
+  <p>While eFAST is ideal for unstable patients, computed tomography (CT) remains the gold standard for definitive injury characterization in hemodynamically stable individuals. A modern 'pan-scan' includes a non-contrast CT of the head and cervical spine, followed by contrast-enhanced CT of the chest, abdomen, and pelvis. It is indicated for high-energy blunt mechanisms, multi-system trauma, or patients with altered mental status where physical examination is unreliable. An unstable patient should never be transported to the CT scanner. If the patient cannot be hemodynamically stabilized through balanced resuscitation, they must bypass CT and proceed directly to the Operating Room (OR) or Interventional Radiology (IR).</p>
+</section>
+
+<section class="rise-block tint">
+  <h2>Pelvic Trauma &amp; Hemorrhage Management</h2>
+  <p>Pelvic fractures—particularly high-energy 'open book' disruptions (anteroposterior compression injuries)—can cause massive, life-threatening retroperitoneal hemorrhage from the extensive presacral venous plexus or internal iliac arterial branches. If a pelvic fracture is suspected due to mechanism or hemodynamic instability, a commercial pelvic binder (or bedsheet wrapped tightly) must be applied immediately. The binder must be centered directly over the greater trochanters of the femurs, not the iliac crests. Correct placement reduces pelvic volume, tamponades venous bleeding, and stabilizes the bony architecture. Avoid manual rocking or repetitive physical manipulation of the pelvic ring during physical exam, as this can dislodge newly formed blood clots and accelerate retroperitoneal exsanguination.</p>
+  <div class="pearl"><p><strong>★ CLINICAL PEARL 4: PELVIC ROCKING AND LOG-ROLL CONFLICTS</strong></p><p>Performing repetitive manual structural "rocking" of the pelvic wings during the physical exam of a suspected pelvic fracture is strictly contraindicated. Manipulating an unstable pelvic ring breaks newly formed, fragile retroperitoneal blood clots, expands the retroperitoneal space, and accelerates life-threatening exsanguination. Furthermore, standard spinal clearance via a log-roll maneuver is contraindicated in an unreduced, unstable pelvic fracture; moving the torso across a split pelvic ring will cause catastrophic tearing of the presacral venous plexus. Use a lift-sheet or scoop stretcher instead.</p></div>
+  <h2>Resuscitative Endovascular Balloon Occlusion of the Aorta (REBOA)</h2>
+  <p>REBOA is an advanced, minimally invasive endovascular procedure utilized as a temporary bridge to definitive surgery for patients dying of non-compressible torso hemorrhage below the diaphragm. An arterial sheath is placed into the common femoral artery, and a balloon catheter is advanced into either Zone I (Left subclavian artery origin to celiac origin, for profound abdominal hemorrhage) or Zone III (Lowest renal artery origin to aortic bifurcation, for severe pelvic or junctional lower extremity hemorrhage). Zone II is an explicit 'no-fly zone' to prevent renal and mesenteric ischemia. Balloon inflation times exceeding 30 to 45 minutes in Zone I are associated with severe metabolic reperfusion injury, acute kidney injury, mesenteric ischemia, and cardiovascular collapse upon deflation.</p>
+</section>
+
+<section class="rise-block alt assessment" data-type="multi" data-answer="a,c,d">
+  <h2>Assessment: eFAST Views</h2>
+  <p><strong>Which views are included in the 6 standard eFAST views? Select all that apply.</strong></p>
+  <div class="options">
+    <label class="option"><input type="checkbox" value="a"> Right Upper Quadrant (RUQ / Perihepatic)</label>
+    <label class="option"><input type="checkbox" value="b"> Non-contrast CT of the head and cervical spine</label>
+    <label class="option"><input type="checkbox" value="c"> Suprapubic (Pelvic / Retrovesical)</label>
+    <label class="option"><input type="checkbox" value="d"> Right &amp; Left Anterior Thoracic</label>
+  </div>
+  <button class="primary check" type="button">Check answer</button>
+  <div class="feedback" role="status"></div>
+</section>
+
+<section class="rise-block section-divider">
+  <h2>Module 5: Special Populations, Definitive Management &amp; Guidelines</h2>
+</section>
+
+<section class="rise-block">
+  <h2>Geriatric Trauma</h2>
+  <h3>Altered Physiology &amp; Compensatory Mechanisms</h3>
+  <p>Geriatric patients (&gt; 65 years old) possess diminished physiologic reserve across all organ systems. Fixed myocardial compliance and blunt beta-receptor responsiveness prevent them from mounting a compensatory tachycardia during shock. Consequently, a geriatric patient may exhibit a 'normal' blood pressure and heart rate while suffering from advanced, tissue-level hypoperfusion.</p>
+  <div class="pearl"><p><strong>★ CLINICAL PEARL 5: THE GERIATRIC BETA-BLOCKER MASK</strong></p><p>Chronic beta-blocker or calcium channel blocker use in geriatric trauma patients completely abolishes the body's primary compensatory mechanism for shock: tachycardia. An elderly patient arriving with a heart rate of 78 bpm and a blood pressure of 120/70 mm Hg may appear stable, but can actually be in a state of profound, uncompensated hypovolemic shock. Clinicians must maintain a very low threshold for checking sequential serum lactates and base deficits in this population, as advanced age combined with prescription medications masks standard shock parameters until sudden cardiovascular collapse occurs.</p></div>
+  <h3>Anticoagulation Reversal Paradigms</h3>
+  <p>A substantial portion of geriatric trauma patients are prescribed antiplatelet or anticoagulant therapies. Immediate identification and reversal are critical to limit intracranial hemorrhage expansion and solid organ bleeding.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Medication Class</th><th>Example Agents</th><th>Specific Reversal Strategy</th></tr></thead>
+      <tbody>
+        <tr><td>Vitamin K Antagonists</td><td>Warfarin</td><td><ul><li>4-Factor Prothrombin Complex Concentrate (4F-PCC / Kcentra)</li><li>Intravenous Vitamin K (10 mg)</li></ul></td></tr>
+        <tr><td>Direct Factor Xa Inhibitors</td><td>Apixaban, Rivaroxaban</td><td><ul><li>Andexanet Alfa (Andexxa) OR</li><li>High-dose 4F-PCC (50 units/kg) if specific antidote unavailable</li></ul></td></tr>
+        <tr><td>Direct Thrombin Inhibitors</td><td>Dabigatran</td><td><ul><li>Idarucizumab (Praxbind)</li></ul></td></tr>
+        <tr><td>Antiplatelet Agents</td><td>Aspirin, Clopidogrel</td><td><ul><li>Platelet transfusion (primarily if intracranial hemorrhage present and requiring emergent neurosurgery)</li></ul></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Trauma in Pregnancy</h2>
+  <div class="choice-block">
+    <div class="choice-menu">
+      <button class="choice-btn active" type="button" data-choice-group="pregnancy" data-choice-target="preg-physiology">Maternal Physiologic Adaptations</button>
+      <button class="choice-btn" type="button" data-choice-group="pregnancy" data-choice-target="preg-compression">Aortocaval Compression Syndrome</button>
+      <button class="choice-btn" type="button" data-choice-group="pregnancy" data-choice-target="preg-fetal">Fetal Assessment &amp; Complications</button>
+    </div>
+    <div>
+      <div class="choice-panel active panel" id="preg-physiology" data-choice-group="pregnancy">
+        <h3>Maternal Physiologic Adaptations</h3>
+        <p>Resuscitation of the pregnant patient requires managing two patients simultaneously, with the understanding that maternal stabilization is the absolute best form of fetal resuscitation.</p>
+        <p><strong>Hypervolemia:</strong> Maternal blood volume increases by up to 50% by the third trimester. Because of this massive reserve, a pregnant patient can lose up to 1500 mL of blood (up to 30-40% of volume) before demonstrating overt changes in systemic blood pressure. Fetal hypoperfusion occurs long before maternal hypotension manifests, as maternal vasoconstriction shunts blood away from the uteroplacental circulation to protect the mother's core.</p>
+        <p><strong>Pro-thrombotic State:</strong> Pregnancy is a baseline hypercoagulable state, increasing the risk of thromboembolic disease post-injury.</p>
+        <p><strong>Anatomical Shifts:</strong> The gravid uterus elevates the diaphragm, altering chest tube insertion parameters (insert 1-2 intercostal spaces higher if tube thoracostomy is required).</p>
+      </div>
+      <div class="choice-panel panel" id="preg-compression" data-choice-group="pregnancy">
+        <h3>Aortocaval Compression Syndrome</h3>
+        <p>When placed in a standard supine position, the gravid uterus (at &gt; 20 weeks gestation or when fundus is above the umbilicus) compresses the inferior vena cava and descending aorta. This reduces venous return to the heart, decreasing cardiac output by up to 30% and causing profound supine hypotension. To mitigate aortocaval compression, the patient must be maintained with a manual left uterine displacement (LUD), shifting the uterus to the patient's left side, or the spine board must be tilted 15-30 degrees to the left.</p>
+      </div>
+      <div class="choice-panel panel" id="preg-fetal" data-choice-group="pregnancy">
+        <h3>Fetal Assessment &amp; Complications</h3>
+        <p>Placental Abruptio is the most common cause of fetal death following blunt maternal trauma. The inelastic placenta shears away from the elastic uterine wall during deceleration forces. Clinical signs include vaginal bleeding, uterine tenderness, tetanic contractions, or unexplained fetal distress. Any pregnant patient &gt; 20 weeks gestation who sustains trauma must undergo continuous cardiotocographic monitoring for a minimum of 4 to 6 hours, even if the injury appears minor. Monitoring must be extended to 24 hours if there are uterine contractions, vaginal bleeding, non-reassuring fetal heart tones, or a major mechanism. The Kleihauer-Betke (KB) Test is a quantitative assay used to detect fetomaternal hemorrhage (fetal red blood cells in maternal circulation). It guides the dosing requirements for Rh immune globulin (RhoGAM) in Rh-negative mothers to prevent isoimmunization.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Damage Control Surgery (DCS)</h2>
+  <p>When a patient has refractory shock and injuries requiring operative repair, the trauma surgeon utilizes Damage Control Surgery. The objective is not definitive anatomical reconstruction, but rapid physiological salvage.</p>
+  <div class="card-sequence">
+    <div class="sequence-card"><div class="sequence-date">Phase 1 (OR)</div><p>Rapid control of active hemorrhage (via packing, shunting, or clamping) and control of gastrointestinal contamination (via stapling/resection). Complex reconstructions are deferred. The abdomen is left open with a temporary abdominal closure device.</p></div>
+    <div class="sequence-card"><div class="sequence-date">Phase 2 (ICU)</div><p>The patient is transferred directly to the Intensive Care Unit to correct the Lethal Diamond of Death. This involves active warming, aggressive correction of coagulopathy, optimization of ventilation, and stabilization of acid-base status.</p></div>
+    <div class="sequence-card"><div class="sequence-date">Phase 3 (Return to OR)</div><p>Once physiological homeostasis is restored (typically 24 to 48 hours later), the patient returns to the operating room for definitive packing removal, organ reconstruction, and formal fascial closure.</p></div>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Continuous Reassessment &amp; Disposition Decisions</h2>
+  <p>Resuscitation is an iterative process. Endpoints of resuscitation must be monitored continuously to ensure tissue perfusion is improving. Physiological Resuscitation Targets include clearing serum lactate (&lt; 2.0 mmol/L) over sequential draws, correction of base deficit to &gt; -2 mEq/L, and urine output ≥ 0.5 mL/kg/hr in adults (1-2 mL/kg/hr in pediatrics).</p>
+  <p><strong>Disposition and Transfer:</strong> If the emergency department lacks dedicated, immediate access to trauma surgery, a 24/7 operating room, an interventional radiology suite, or a specialized ICU, transfer to a verified Level 1 or Level 2 Trauma Center must be initiated immediately. Follow the transfer paradigm: Stabilize the primary survey threats and transfer. Do not delay transfer to obtain advanced imaging (such as CT scans) if the patient requires definitive surgical capabilities your facility cannot provide.</p>
+</section>
+
+<section class="rise-block tint">
+  <h2>Current EAST and ACS Trauma Recommendations</h2>
+  <p>Clinical practices must align with the Eastern Association for the Surgery of Trauma (EAST) and the American College of Surgeons Committee on Trauma (ACS-COT) guidelines:</p>
+  <div class="grid-3">
+    <div class="mini-card"><h3>Whole Blood Utilization</h3><p>Strongly endorse the early deployment of uncrossmatched Low-Titer O-Positive Whole Blood in the initial resuscitation of hemorrhagic shock to reduce overall mortality and component-associated volume overload.</p></div>
+    <div class="mini-card"><h3>TXA Timing</h3><p>Emphasize the strict administration of TXA within the 3-hour window from initial injury, with ongoing quality metrics targeting administration within 1 hour in severely injured patients.</p></div>
+    <div class="mini-card"><h3>Vascular Access</h3><p>Recommend rapid placement of large-bore peripheral IV access (14G or 16G in the antecubital fossae). If peripheral access cannot be secured within two attempts or 90 seconds in an unstable patient, immediate deployment of a humeral or proximal tibial Intraosseous (IO) device is indicated. Split-second transitions to central venous access (via cordis) should be reserved for stable anatomy or advanced resuscitations.</p></div>
+  </div>
+</section>
+
+<section class="rise-block alt assessment" data-type="matching">
+  <h2>Assessment: Reversal Strategy Matching</h2>
+  <div class="matching-row" data-answer="warfarin"><strong>4-Factor Prothrombin Complex Concentrate (4F-PCC / Kcentra) + Intravenous Vitamin K (10 mg)</strong><select aria-label="Match 4F-PCC and Vitamin K"><option value="">Choose...</option><option value="warfarin">Warfarin</option><option value="dabigatran">Dabigatran</option><option value="antiplatelet">Aspirin, Clopidogrel</option></select></div>
+  <div class="matching-row" data-answer="dabigatran"><strong>Idarucizumab (Praxbind)</strong><select aria-label="Match Idarucizumab"><option value="">Choose...</option><option value="warfarin">Warfarin</option><option value="dabigatran">Dabigatran</option><option value="antiplatelet">Aspirin, Clopidogrel</option></select></div>
+  <div class="matching-row" data-answer="antiplatelet"><strong>Platelet transfusion (primarily if intracranial hemorrhage present and requiring emergent neurosurgery)</strong><select aria-label="Match platelet transfusion"><option value="">Choose...</option><option value="warfarin">Warfarin</option><option value="dabigatran">Dabigatran</option><option value="antiplatelet">Aspirin, Clopidogrel</option></select></div>
+  <button class="primary check" type="button">Check matches</button>
+  <div class="feedback" role="status"></div>
+</section>
+
+<section class="rise-block assessment" data-type="order" data-answer="phase1,phase2,phase3">
+  <h2>Assessment: Damage Control Surgery Sequence</h2>
+  <p><strong>Arrange the Damage Control Surgery phases in order.</strong></p>
+  <div class="order-list">
+    <div class="drag-item" draggable="true" tabindex="0" data-id="phase2">Phase 2 (ICU): correct the Lethal Diamond of Death <span class="move-controls"><button type="button" class="up" aria-label="Move up">↑</button><button type="button" class="down" aria-label="Move down">↓</button></span></div>
+    <div class="drag-item" draggable="true" tabindex="0" data-id="phase1">Phase 1 (OR): rapid control of active hemorrhage and control of gastrointestinal contamination <span class="move-controls"><button type="button" class="up" aria-label="Move up">↑</button><button type="button" class="down" aria-label="Move down">↓</button></span></div>
+    <div class="drag-item" draggable="true" tabindex="0" data-id="phase3">Phase 3 (Return to OR): definitive packing removal, organ reconstruction, and formal fascial closure <span class="move-controls"><button type="button" class="up" aria-label="Move up">↑</button><button type="button" class="down" aria-label="Move down">↓</button></span></div>
+  </div>
+  <button class="primary check" type="button">Check order</button>
+  <div class="feedback" role="status"></div>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+document.getElementById('coverBegin').addEventListener('click', () => {
+  document.getElementById('cover').classList.add('hidden');
+});
+
+document.querySelectorAll('.accordion-header').forEach(header => {
+  header.addEventListener('click', () => {
+    header.parentElement.classList.toggle('open');
+  });
+});
+
+document.querySelectorAll('.reveal-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    button.parentElement.classList.toggle('open');
+  });
+});
+
+function changeTab(event) {
+  const btn = event.currentTarget;
+  const group = btn.dataset.group;
+  const targetId = btn.dataset.target;
+  const block = btn.closest('.rise-block') || document;
+  block.querySelectorAll('.tab-btn[data-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+  block.querySelectorAll('.tab-content[data-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+  btn.classList.add('active');
+  const target = block.querySelector('#' + targetId);
+  if (target) target.classList.add('active');
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', changeTab);
+});
+
+document.querySelectorAll('.choice-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    const group = button.dataset.choiceGroup;
+    const targetId = button.dataset.choiceTarget;
+    const block = button.closest('.choice-block');
+    block.querySelectorAll('.choice-btn[data-choice-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+    block.querySelectorAll('.choice-panel[data-choice-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    const target = block.querySelector('#' + targetId);
+    if (target) target.classList.add('active');
+  });
+});
+
+function showFeedback(block, correct, message) {
+  const box = block.querySelector('.feedback');
+  box.className = 'feedback show ' + (correct ? 'correct' : 'incorrect');
+  box.textContent = message;
+}
+
+document.querySelectorAll('.check').forEach(button => button.addEventListener('click', () => {
+  const block = button.closest('.assessment');
+  const type = block.dataset.type;
+  let correct = false;
+  let complete = true;
+  if (type === 'single') {
+    const picked = block.querySelector('input:checked');
+    complete = !!picked;
+    correct = complete && picked.value === block.dataset.answer;
+  } else if (type === 'multi') {
+    const picked = [...block.querySelectorAll('input:checked')].map(i => i.value).sort().join(',');
+    complete = picked.length > 0;
+    correct = picked === block.dataset.answer;
+  } else if (type === 'matching') {
+    const rows = block.querySelectorAll('.matching-row');
+    complete = [...rows].every(row => row.querySelector('select').value);
+    correct = complete && [...rows].every(row => row.querySelector('select').value === row.dataset.answer);
+  } else if (type === 'order') {
+    const value = [...block.querySelectorAll('.order-list > .drag-item')].map(item => item.dataset.id).join(',');
+    correct = value === block.dataset.answer;
+  }
+  showFeedback(block, correct, !complete ? 'Complete every part before checking.' : correct ? 'Correct. The response matches the keyed answer.' : 'Not quite. Review the choices and try again.');
+}));
+
+let dragged = null;
+document.querySelectorAll('.drag-item').forEach(item => {
+  item.addEventListener('dragstart', () => { dragged = item; });
+});
+document.querySelectorAll('.order-list').forEach(zone => {
+  zone.addEventListener('dragover', event => event.preventDefault());
+  zone.addEventListener('drop', event => {
+    event.preventDefault();
+    if (dragged) zone.appendChild(dragged);
+  });
+});
+document.querySelectorAll('.up,.down').forEach(button => button.addEventListener('click', () => {
+  const item = button.closest('.drag-item');
+  if (button.classList.contains('up') && item.previousElementSibling) item.parentElement.insertBefore(item, item.previousElementSibling);
+  if (button.classList.contains('down') && item.nextElementSibling) item.parentElement.insertBefore(item.nextElementSibling, item);
+}));
+</script>
+</body>
+</html>
